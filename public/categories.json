@@ -1,0 +1,22 @@
+[
+  {
+    "id": 3,
+    "name": "Technology",
+    "slug": "tech"
+  },
+  {
+    "id": 4,
+    "name": "Design",
+    "slug": "design"
+  },
+  {
+    "id": 5,
+    "name": "Travel",
+    "slug": "travel"
+  },
+  {
+    "id": 6,
+    "name": "Food",
+    "slug": "food"
+  }
+]
