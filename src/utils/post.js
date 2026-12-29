@@ -7,5 +7,11 @@ export const getCategoryName = (post) => post._embedded?.['wp:term']?.[0]?.[0]?.
 export const formatDate = (iso) =>
   new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 
+// Estimated reading time in minutes, based on about 200 words per minute.
+export const readingTime = (post) => {
+  const words = post.content.rendered.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / 200))
+}
+
 // Always sanitize external HTML before rendering it.
 export const sanitize = (html) => DOMPurify.sanitize(html)

@@ -1,17 +1,17 @@
 [
   {
     "id": 11,
-    "date": "2026-10-08T10:00:00",
-    "slug": "headless-cms",
+    "date": "2026-12-20T10:00:00",
+    "slug": "why-headless-wordpress",
     "status": "publish",
     "title": {
-      "rendered": "Why headless CMS is the new normal"
+      "rendered": "Why headless WordPress is worth a look"
     },
     "excerpt": {
-      "rendered": "<p>Separate content from presentation and get full freedom in design.</p>"
+      "rendered": "<p>Keep the editor experience, replace the front end and ship it with modern tooling.</p>"
     },
     "content": {
-      "rendered": "<p>In classic WordPress the theme handles both data and looks. In a headless setup WordPress stays a content store: posts, categories, media. The whole interface lives separately.</p>"
+      "rendered": "<p>In a classic setup, a WordPress theme renders every page on the server. In a headless setup WordPress stays what it does best: a content store with a familiar admin for editors. The public site becomes a separate app that reads content over HTTP.</p>\n<h2>What you gain</h2>\n<ul><li>Full control over design and performance, without theme constraints</li><li>A modern toolchain: React, tests, linting and CI</li><li>One content source for a website, an app or a newsletter</li></ul>\n<h2>What you give up</h2>\n<p>Anything tied to the theme needs its own solution: previews, forms, comments and, above all, SEO and caching. Headless is a trade-off, not an upgrade for every project.</p>"
     },
     "categories": [
       3
@@ -21,16 +21,16 @@
       "wp:featuredmedia": [
         {
           "id": 111,
-          "source_url": "/img/headless-cms.svg",
-          "alt_text": "Why headless CMS is the new normal"
+          "source_url": "/img/why-headless-wordpress.svg",
+          "alt_text": "Why headless WordPress is worth a look"
         }
       ],
       "wp:term": [
         [
           {
             "id": 3,
-            "name": "Technology",
-            "slug": "tech"
+            "name": "WordPress",
+            "slug": "wordpress"
           }
         ]
       ]
@@ -38,36 +38,36 @@
   },
   {
     "id": 12,
-    "date": "2026-10-02T09:30:00",
-    "slug": "design-tokens",
+    "date": "2026-12-16T09:30:00",
+    "slug": "wp-rest-api-basics",
     "status": "publish",
     "title": {
-      "rendered": "Design tokens without the pain"
+      "rendered": "WordPress REST API in ten minutes"
     },
     "excerpt": {
-      "rendered": "<p>Colors, spacing and typography as a single source of truth.</p>"
+      "rendered": "<p>Endpoints, query parameters and a first request that returns real posts.</p>"
     },
     "content": {
-      "rendered": "<p>Tokens are variables that describe the visual language of a product. They work in both dark and light themes.</p>"
+      "rendered": "<p>Every WordPress site exposes JSON under <code>/wp-json</code>. Published posts live at <code>/wp-json/wp/v2/posts</code> and can be read without authentication.</p>\n<pre><code>GET /wp-json/wp/v2/posts?per_page=6&amp;categories=3&amp;search=react</code></pre>\n<p>The most useful parameters are <code>per_page</code>, <code>page</code>, <code>categories</code>, <code>search</code> and <code>slug</code>. Responses also carry the <code>X-WP-Total</code> and <code>X-WP-TotalPages</code> headers, which is all you need to build pagination.</p>"
     },
     "categories": [
-      4
+      5
     ],
     "featured_media": 112,
     "_embedded": {
       "wp:featuredmedia": [
         {
           "id": 112,
-          "source_url": "/img/design-tokens.svg",
-          "alt_text": "Design tokens without the pain"
+          "source_url": "/img/wp-rest-api-basics.svg",
+          "alt_text": "WordPress REST API in ten minutes"
         }
       ],
       "wp:term": [
         [
           {
-            "id": 4,
-            "name": "Design",
-            "slug": "design"
+            "id": 5,
+            "name": "REST API",
+            "slug": "rest-api"
           }
         ]
       ]
@@ -75,36 +75,36 @@
   },
   {
     "id": 13,
-    "date": "2026-09-26T14:15:00",
-    "slug": "lviv-weekend",
+    "date": "2026-12-11T14:15:00",
+    "slug": "custom-gutenberg-blocks",
     "status": "publish",
     "title": {
-      "rendered": "A weekend in Lviv: a two-day route"
+      "rendered": "Custom Gutenberg blocks with React"
     },
     "excerpt": {
-      "rendered": "<p>Coffee, the old town, High Castle and where to have dinner.</p>"
+      "rendered": "<p>A block is a small React component plus a block.json file.</p>"
     },
     "content": {
-      "rendered": "<p>Start the morning at Rynok Square, then walk to High Castle. In the evening, try a cafe and dinner in a courtyard.</p>"
+      "rendered": "<p>The block editor is itself a React application, so a custom block is just a component. Every block starts with a <code>block.json</code> file that describes its name, attributes and scripts.</p>\n<pre><code>{\n  \"apiVersion\": 3,\n  \"name\": \"demo/callout\",\n  \"title\": \"Callout\",\n  \"category\": \"text\",\n  \"editorScript\": \"file:./index.js\"\n}</code></pre>\n<p>Tools like <code>@wordpress/scripts</code> compile JSX into a build folder, and PHP registers the block with <code>register_block_type()</code>. Keep the saved markup simple, because it is stored in the database together with the post.</p>"
     },
     "categories": [
-      5
+      3
     ],
     "featured_media": 113,
     "_embedded": {
       "wp:featuredmedia": [
         {
           "id": 113,
-          "source_url": "/img/lviv-weekend.svg",
-          "alt_text": "A weekend in Lviv: a two-day route"
+          "source_url": "/img/custom-gutenberg-blocks.svg",
+          "alt_text": "Custom Gutenberg blocks with React"
         }
       ],
       "wp:term": [
         [
           {
-            "id": 5,
-            "name": "Travel",
-            "slug": "travel"
+            "id": 3,
+            "name": "WordPress",
+            "slug": "wordpress"
           }
         ]
       ]
@@ -112,36 +112,36 @@
   },
   {
     "id": 14,
-    "date": "2026-09-20T08:00:00",
-    "slug": "rest-api-basics",
+    "date": "2026-12-06T08:00:00",
+    "slug": "react-hooks-data-fetching",
     "status": "publish",
     "title": {
-      "rendered": "WordPress REST API in 10 minutes"
+      "rendered": "A clean data-fetching hook in React"
     },
     "excerpt": {
-      "rendered": "<p>Which endpoints exist and how to get posts with images in one request.</p>"
+      "rendered": "<p>Cancel stale requests, handle loading states and keep components simple.</p>"
     },
     "content": {
-      "rendered": "<p>The request <code>/wp-json/wp/v2/posts?_embed</code> is enough to get posts together with the cover image and categories.</p>"
+      "rendered": "<p>Fetching inside components quickly becomes messy. A small hook keeps loading, errors and cancellation in one place, and components receive ready state.</p>\n<pre><code>useEffect(() =&gt; {\n  let ignore = false\n  load().then((data) =&gt; {\n    if (!ignore) setState(data)\n  })\n  return () =&gt; { ignore = true }\n}, [slug])</code></pre>\n<p>The <code>ignore</code> flag stops an old response from overwriting a newer one when the user types or navigates quickly. In larger apps, libraries such as TanStack Query add caching and retries on top of the same idea.</p>"
     },
     "categories": [
-      3
+      4
     ],
     "featured_media": 114,
     "_embedded": {
       "wp:featuredmedia": [
         {
           "id": 114,
-          "source_url": "/img/rest-api-basics.svg",
-          "alt_text": "WordPress REST API in 10 minutes"
+          "source_url": "/img/react-hooks-data-fetching.svg",
+          "alt_text": "A clean data-fetching hook in React"
         }
       ],
       "wp:term": [
         [
           {
-            "id": 3,
-            "name": "Technology",
-            "slug": "tech"
+            "id": 4,
+            "name": "React",
+            "slug": "react"
           }
         ]
       ]
@@ -149,36 +149,36 @@
   },
   {
     "id": 15,
-    "date": "2026-09-11T18:40:00",
-    "slug": "borscht",
+    "date": "2026-11-28T18:40:00",
+    "slug": "embed-featured-images",
     "status": "publish",
     "title": {
-      "rendered": "Borscht that forgives everything"
+      "rendered": "One request for posts and images with _embed"
     },
     "excerpt": {
-      "rendered": "<p>A classic recipe with beetroot, beans and garlic buns.</p>"
+      "rendered": "<p>Avoid extra round trips by embedding media and categories in the response.</p>"
     },
     "content": {
-      "rendered": "<p>The secret is the broth and acidity: add a little vinegar to the beetroot so the color stays bright.</p>"
+      "rendered": "<p>By default a post only contains the ID of its featured image, which means one more request per post. Adding <code>_embed</code> asks WordPress to include related resources in the same response.</p>\n<p>The cover image is then available as <code>_embedded[\"wp:featuredmedia\"][0].source_url</code> and the categories as <code>_embedded[\"wp:term\"]</code>. This is exactly what this demo reads.</p>"
     },
     "categories": [
-      6
+      5
     ],
     "featured_media": 115,
     "_embedded": {
       "wp:featuredmedia": [
         {
           "id": 115,
-          "source_url": "/img/borscht.svg",
-          "alt_text": "Borscht that forgives everything"
+          "source_url": "/img/embed-featured-images.svg",
+          "alt_text": "One request for posts and images with _embed"
         }
       ],
       "wp:term": [
         [
           {
-            "id": 6,
-            "name": "Food",
-            "slug": "food"
+            "id": 5,
+            "name": "REST API",
+            "slug": "rest-api"
           }
         ]
       ]
@@ -186,36 +186,184 @@
   },
   {
     "id": 16,
-    "date": "2026-09-03T12:00:00",
-    "slug": "type-pairing",
+    "date": "2026-11-20T12:00:00",
+    "slug": "testing-headless-frontend",
     "status": "publish",
     "title": {
-      "rendered": "How to pair fonts without mistakes"
+      "rendered": "Testing a headless front end with Playwright"
     },
     "excerpt": {
-      "rendered": "<p>Contrast, rhythm and two simple rules for headings and body text.</p>"
+      "rendered": "<p>Mock the API, test real browser behaviour and keep CI fast.</p>"
     },
     "content": {
-      "rendered": "<p>One expressive font for headings and one neutral font for body text: contrast creates hierarchy.</p>"
+      "rendered": "<p>End-to-end tests should not depend on a running WordPress. Playwright can intercept network requests and answer them with fixed JSON, so tests are fast and deterministic.</p>\n<ul><li>Answer requests with fixtures to test the live path</li><li>Abort requests to test the fallback path</li><li>Assert what the user sees, not implementation details</li></ul>\n<p>Unit tests with Vitest cover the API layer and components, and CI runs everything on every pull request.</p>"
     },
     "categories": [
-      4
+      6
     ],
     "featured_media": 116,
     "_embedded": {
       "wp:featuredmedia": [
         {
           "id": 116,
-          "source_url": "/img/type-pairing.svg",
-          "alt_text": "How to pair fonts without mistakes"
+          "source_url": "/img/testing-headless-frontend.svg",
+          "alt_text": "Testing a headless front end with Playwright"
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 6,
+            "name": "Tooling",
+            "slug": "tooling"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "date": "2026-11-12T11:20:00",
+    "slug": "caching-with-transients",
+    "status": "publish",
+    "title": {
+      "rendered": "Cache slow API calls with transients"
+    },
+    "excerpt": {
+      "rendered": "<p>Store expensive results in WordPress and let them expire on their own.</p>"
+    },
+    "content": {
+      "rendered": "<p>Transients are the built-in way to cache data in WordPress with an expiration time. They suit responses from external APIs that change rarely.</p>\n<pre><code>$data = get_transient( 'rates' );\nif ( false === $data ) {\n  $data = fetch_rates(); // your API call\n  set_transient( 'rates', $data, HOUR_IN_SECONDS );\n}</code></pre>\n<p>With an object cache such as Redis, transients are stored there. Otherwise they live in the options table. Always handle the empty case, and delete the transient when the source data changes.</p>"
+    },
+    "categories": [
+      3
+    ],
+    "featured_media": 117,
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "id": 117,
+          "source_url": "/img/caching-with-transients.svg",
+          "alt_text": "Cache slow API calls with transients"
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 3,
+            "name": "WordPress",
+            "slug": "wordpress"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "date": "2026-11-04T16:10:00",
+    "slug": "react-to-nextjs-seo",
+    "status": "publish",
+    "title": {
+      "rendered": "From React app to Next.js: when SEO matters"
+    },
+    "excerpt": {
+      "rendered": "<p>Client-rendered pages are easy to build and harder to index.</p>"
+    },
+    "content": {
+      "rendered": "<p>A plain React app sends an almost empty HTML file and builds the page in the browser. Search engines can often index that, but social previews and slower crawlers get much less.</p>\n<p>A framework such as Next.js renders HTML on the server or at build time, and lets each page define its own title, description and structured data. Because the API layer and components in this project are separate, they can move to Next.js with little change.</p>"
+    },
+    "categories": [
+      4
+    ],
+    "featured_media": 118,
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "id": 118,
+          "source_url": "/img/react-to-nextjs-seo.svg",
+          "alt_text": "From React app to Next.js: when SEO matters"
         }
       ],
       "wp:term": [
         [
           {
             "id": 4,
-            "name": "Design",
-            "slug": "design"
+            "name": "React",
+            "slug": "react"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "date": "2026-10-28T09:00:00",
+    "slug": "rest-pagination-headers",
+    "status": "publish",
+    "title": {
+      "rendered": "Pagination with WordPress response headers"
+    },
+    "excerpt": {
+      "rendered": "<p>Use X-WP-TotalPages to build page controls without guessing.</p>"
+    },
+    "content": {
+      "rendered": "<p>WordPress returns the total number of items and pages in response headers, not in the JSON body. Read them from the fetch response before parsing the body.</p>\n<pre><code>const res = await fetch(url)\nconst totalPages = Number(res.headers.get('X-WP-TotalPages'))\nconst posts = await res.json()</code></pre>\n<p>Combine this with the <code>page</code> and <code>per_page</code> parameters to build page controls. WordPress core already exposes these headers to cross-origin requests, so the same code works when the front end lives on another domain.</p>"
+    },
+    "categories": [
+      5
+    ],
+    "featured_media": 119,
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "id": 119,
+          "source_url": "/img/rest-pagination-headers.svg",
+          "alt_text": "Pagination with WordPress response headers"
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 5,
+            "name": "REST API",
+            "slug": "rest-api"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "date": "2026-10-20T13:30:00",
+    "slug": "custom-rest-route",
+    "status": "publish",
+    "title": {
+      "rendered": "Add a custom REST route in a plugin"
+    },
+    "excerpt": {
+      "rendered": "<p>Register an endpoint with a permission callback and validated arguments.</p>"
+    },
+    "content": {
+      "rendered": "<p>When the default endpoints are not enough, a plugin can register its own route. The important part is <code>permission_callback</code>: it decides who may call the endpoint, and WordPress warns when it is missing.</p>\n<pre><code>add_action( 'rest_api_init', function () {\n  register_rest_route( 'demo/v1', '/featured', array(\n    'methods'             =&gt; 'GET',\n    'callback'            =&gt; 'demo_get_featured',\n    'permission_callback' =&gt; '__return_true',\n  ) );\n} );</code></pre>\n<p>Use <code>__return_true</code> only for data that is public. Validate and sanitize every argument, and return a <code>WP_REST_Response</code> with an explicit status code.</p>"
+    },
+    "categories": [
+      3
+    ],
+    "featured_media": 120,
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "id": 120,
+          "source_url": "/img/custom-rest-route.svg",
+          "alt_text": "Add a custom REST route in a plugin"
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 3,
+            "name": "WordPress",
+            "slug": "wordpress"
           }
         ]
       ]
