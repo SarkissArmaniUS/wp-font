@@ -26,6 +26,9 @@ dist-ssr
 # env
 .env
 
+# ci
+.github
+
 # tests
 playwright-report
 test-results
