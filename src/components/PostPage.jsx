@@ -1,6 +1,7 @@
 import { formatDate, getCategoryName, getImage, getImageAlt, sanitize } from '../utils/post'
 
-export default function PostPage({ post }) {
+export default function PostPage({ post, loading }) {
+  if (loading) return <p className="status">Loading post…</p>
   if (!post) {
     return (
       <article className="article">

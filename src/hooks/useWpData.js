@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fetchCategories, fetchPosts } from '../api/wp'
+import { fetchCategories, fetchPostBySlug, fetchPosts } from '../api/wp'
 
 export function useCategories() {
   const [categories, setCategories] = useState([])
@@ -38,4 +38,27 @@ export function usePosts({ categoryId, search }) {
   }, [categoryId, search])
 
   return state
+}
+
+export function usePost(slug) {
+  const [state, setState] = useState({ slug: null, post: null, live: null })
+
+  useEffect(() => {
+    if (!slug) return
+    let ignore = false
+    fetchPostBySlug(slug)
+      .then(({ data, live }) => {
+        if (!ignore) setState({ slug, post: data, live })
+      })
+      .catch(() => {
+        if (!ignore) setState({ slug, post: null, live: false })
+      })
+    return () => {
+      ignore = true
+    }
+  }, [slug])
+
+  // Loading until the stored result belongs to the requested slug.
+  const ready = state.slug === slug
+  return { post: ready ? state.post : null, live: ready ? state.live : null, loading: !ready }
 }

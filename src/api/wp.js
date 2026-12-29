@@ -44,3 +44,14 @@ export async function fetchPosts({ categoryId = 0, search = '' } = {}) {
     return { data, live: false }
   }
 }
+
+export async function fetchPostBySlug(slug) {
+  try {
+    const data = await fromWp(`posts?_embed=1&slug=${encodeURIComponent(slug)}`)
+    return { data: data[0] ?? null, live: true }
+  } catch (e) {
+    console.warn('WP unreachable, using posts.json', e)
+    const all = await getJson('/posts.json')
+    return { data: all.find((p) => p.slug === slug) ?? null, live: false }
+  }
+}
