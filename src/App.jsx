@@ -24,8 +24,23 @@ export default function App() {
         ) : (
           <>
             <section className="hero">
-              <h1>Content in WordPress. Interface in React.</h1>
-              <p>Posts, categories and images come through the REST API. Fully custom design.</p>
+              <p className="eyebrow">Headless WordPress + React</p>
+              <h1>
+                Content in WordPress.
+                <br />
+                <span className="gradient">Interface in React.</span>
+              </h1>
+              <p className="hero__lead">
+                Posts, categories and images travel through the REST API. This front end is a separate app with its
+                own design, tests and CI.
+              </p>
+              <ul className="flow" aria-label="Data flow">
+                <li>WordPress</li>
+                <li className="flow__arrow" aria-hidden="true">→</li>
+                <li>REST API</li>
+                <li className="flow__arrow" aria-hidden="true">→</li>
+                <li>React</li>
+              </ul>
             </section>
             <div className="bar">
               <CategoryFilter categories={categories} activeId={categoryId} onChange={setCategoryId} />

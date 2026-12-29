@@ -15,15 +15,15 @@ test.describe('snapshot mode (WordPress unreachable)', () => {
   })
 
   test('filters posts by category', async ({ page }) => {
-    await page.getByRole('button', { name: 'Design' }).click()
-    await expect(cards(page)).toHaveCount(2)
+    await page.getByRole('button', { name: 'REST API' }).click()
+    await expect(cards(page)).toHaveCount(3)
     await page.getByRole('button', { name: 'All' }).click()
     await expect(cards(page)).toHaveCount(posts.length)
   })
 
   test('searches posts and shows an empty state', async ({ page }) => {
     const search = page.getByRole('searchbox', { name: 'Search' })
-    await search.fill('borscht')
+    await search.fill('transients')
     await expect(cards(page)).toHaveCount(1)
     await search.fill('zzzz-no-match')
     await expect(page.getByText('Nothing found.')).toBeVisible()
@@ -43,8 +43,8 @@ test.describe('snapshot mode (WordPress unreachable)', () => {
   })
 
   test('direct link works even with an active filter in a fresh tab', async ({ page }) => {
-    await page.goto('/#/post/type-pairing')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('fonts')
+    await page.goto('/#/post/react-hooks-data-fetching')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('hook')
   })
 
   test('shows a message for an unknown post', async ({ page }) => {

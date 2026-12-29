@@ -1,22 +1,22 @@
 [
   {
     "id": 3,
-    "name": "Technology",
-    "slug": "tech"
+    "name": "WordPress",
+    "slug": "wordpress"
   },
   {
     "id": 4,
-    "name": "Design",
-    "slug": "design"
+    "name": "React",
+    "slug": "react"
   },
   {
     "id": 5,
-    "name": "Travel",
-    "slug": "travel"
+    "name": "REST API",
+    "slug": "rest-api"
   },
   {
     "id": 6,
-    "name": "Food",
-    "slug": "food"
+    "name": "Tooling",
+    "slug": "tooling"
   }
 ]

@@ -15,7 +15,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     // WordPress is mocked in the tests, so the URL only needs to be a stable fake host.
-    command: `npm run dev -- --port ${PORT} --strictPort`,
+    command: `npm run dev -- --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     env: { VITE_WP_URL: 'http://wp.test' },
     reuseExistingServer: !process.env.CI,
