@@ -1,6 +1,7 @@
-import { formatDate, getCategoryName, getImage, getImageAlt, readingTime, sanitize } from '../utils/post'
+import Reactions from './Reactions'
+import { formatDate, getCategoryName, getImage, getImageAlt, readingTime, sanitize, stripReactionsBlock } from '../utils/post'
 
-export default function PostPage({ post, loading }) {
+export default function PostPage({ post, loading, reactions }) {
   if (loading) return <p className="status">Loading post…</p>
   if (!post) {
     return (
@@ -20,7 +21,8 @@ export default function PostPage({ post, loading }) {
       <h1 dangerouslySetInnerHTML={{ __html: sanitize(post.title.rendered) }} />
       <time className="meta" dateTime={post.date}>{formatDate(post.date)}</time>
       {getImage(post) && <img className="article__cover" src={getImage(post)} alt={getImageAlt(post)} />}
-      <div className="article__body" dangerouslySetInnerHTML={{ __html: sanitize(post.content.rendered) }} />
+      <div className="article__body" dangerouslySetInnerHTML={{ __html: sanitize(stripReactionsBlock(post.content.rendered)) }} />
+      {reactions && <Reactions {...reactions} />}
     </article>
   )
 }

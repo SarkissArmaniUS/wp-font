@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate, getCategoryName, getImage, getImageAlt, readingTime, sanitize } from './post'
+import { formatDate, getCategoryName, getImage, getImageAlt, readingTime, sanitize, stripReactionsBlock } from './post'
 import { makePost } from '../test/fixtures'
 
 describe('post helpers', () => {
@@ -34,5 +34,14 @@ describe('post helpers', () => {
     const long = makePost({ content: { rendered: `<p>${'word '.repeat(450)}</p>` } })
     expect(readingTime(short)).toBe(1)
     expect(readingTime(long)).toBe(3)
+  })
+
+  it('removes the server-rendered reactions block and keeps the rest', () => {
+    const html =
+      '<p>Intro</p><div class="wp-block-wpfront-reactions wppr-reactions"><h3>What do you think?</h3></div><p>Outro</p>'
+    const clean = stripReactionsBlock(html)
+    expect(clean).toContain('<p>Intro</p>')
+    expect(clean).toContain('<p>Outro</p>')
+    expect(clean).not.toContain('What do you think?')
   })
 })

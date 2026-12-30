@@ -6,6 +6,7 @@ import PostPage from './components/PostPage'
 import DemoModal from './components/DemoModal'
 import { useCategories, usePost, usePosts } from './hooks/useWpData'
 import { useHashRoute } from './hooks/useHashRoute'
+import { useReactions } from './hooks/useReactions'
 
 const SEEN_KEY = 'demo-notice-seen'
 
@@ -27,6 +28,7 @@ export default function App() {
   const { posts, live, loading, error } = usePosts({ categoryId, search })
 
   const single = usePost(slug)
+  const reactions = useReactions(single.post?.id, single.live)
 
   const closeNotice = () => {
     setNoticeOpen(false)
@@ -43,7 +45,7 @@ export default function App() {
       {noticeOpen && <DemoModal onClose={closeNotice} />}
       <main className="wrap">
         {slug ? (
-          <PostPage post={single.post} loading={single.loading} />
+          <PostPage post={single.post} loading={single.loading} reactions={reactions} />
         ) : (
           <>
             <section className="hero">

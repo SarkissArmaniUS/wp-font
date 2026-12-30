@@ -1,7 +1,7 @@
 // WordPress REST API access layer.
 // Falls back to /posts.json and /categories.json when WP is unreachable.
 
-const WP_URL = (import.meta.env.VITE_WP_URL || '').replace(/\/$/, '')
+import { WP_URL } from './config'
 
 async function getJson(url) {
   const res = await fetch(url)
