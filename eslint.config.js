@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'playwright-report', 'test-results']),
+  // The plugin has its own tooling (PHPCS, wp-scripts), so root ESLint skips it.
+  globalIgnores(['dist', 'playwright-report', 'test-results', 'plugin']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
