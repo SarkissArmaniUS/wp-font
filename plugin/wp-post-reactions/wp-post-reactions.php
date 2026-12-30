@@ -21,9 +21,11 @@ require_once WPPR_PATH . 'includes/class-wppr-installer.php';
 require_once WPPR_PATH . 'includes/class-wppr-repository.php';
 require_once WPPR_PATH . 'includes/class-wppr-cache.php';
 require_once WPPR_PATH . 'includes/class-wppr-rest-controller.php';
+require_once WPPR_PATH . 'includes/class-wppr-block.php';
 
 // Create the table on activation and keep it up to date after plugin updates.
 register_activation_hook( WPPR_FILE, array( 'WPPR_Installer', 'activate' ) );
 add_action( 'plugins_loaded', array( 'WPPR_Installer', 'maybe_upgrade' ) );
 
 WPPR_REST_Controller::init();
+WPPR_Block::init();
