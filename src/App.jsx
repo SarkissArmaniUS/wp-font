@@ -3,21 +3,44 @@ import Header from './components/Header'
 import CategoryFilter from './components/CategoryFilter'
 import PostList from './components/PostList'
 import PostPage from './components/PostPage'
+import DemoModal from './components/DemoModal'
 import { useCategories, usePost, usePosts } from './hooks/useWpData'
 import { useHashRoute } from './hooks/useHashRoute'
+
+const SEEN_KEY = 'demo-notice-seen'
+
+// Storage can be blocked, so failures are ignored.
+function wasSeen() {
+  try {
+    return localStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 export default function App() {
   const slug = useHashRoute()
   const [categoryId, setCategoryId] = useState(0)
   const [search, setSearch] = useState('')
+  const [noticeOpen, setNoticeOpen] = useState(() => !wasSeen())
   const categories = useCategories()
   const { posts, live, loading, error } = usePosts({ categoryId, search })
 
   const single = usePost(slug)
 
+  const closeNotice = () => {
+    setNoticeOpen(false)
+    try {
+      localStorage.setItem(SEEN_KEY, '1')
+    } catch {
+      // ignore
+    }
+  }
+
   return (
     <>
-      <Header live={slug ? single.live : live} />
+      <Header live={slug ? single.live : live} onAbout={() => setNoticeOpen(true)} />
+      {noticeOpen && <DemoModal onClose={closeNotice} />}
       <main className="wrap">
         {slug ? (
           <PostPage post={single.post} loading={single.loading} />
