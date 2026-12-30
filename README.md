@@ -14,6 +14,22 @@ A React frontend for a headless WordPress site. Posts, categories and images com
 - External HTML is sanitized with DOMPurify before rendering
 - Unit, component and end-to-end tests, plus CI on every pull request
 
+## Screenshots
+
+**Content is written in WordPress, then shown by the React app.**
+
+| WordPress admin | React app (live mode) |
+|---|---|
+| ![Post in the WordPress editor](docs/screenshots/wp-admin.png) | ![The same post in the React app with the live badge](docs/screenshots/react-live.png) |
+
+**Hosted demo** (runs on the bundled snapshot, because a local WordPress is not reachable from the internet):
+
+![Hosted demo on the snapshot data](docs/screenshots/demo-snapshot.png)
+
+**CI on a pull request** (lint, tests, build and e2e must pass before merge):
+
+![Pull request checks](docs/screenshots/ci-checks.png)
+
 ## Stack
 
 React 19, Vite, ESLint, Vitest, Testing Library, Playwright, GitHub Actions.
@@ -64,17 +80,43 @@ First e2e run needs a browser: `npx playwright install chromium`.
 
 ## Project structure
 
+| Path | What it does |
+|---|---|
+| `src/main.jsx` | App entry point, mounts React |
+| `src/App.jsx` | Page composition: hero, filter, search, list or post page, demo notice |
+| `src/api/wp.js` | Only place that calls WordPress (`/wp-json/wp/v2`); falls back to the snapshot files |
+| `src/hooks/useWpData.js` | `useCategories`, `usePosts`, `usePost`: loading state, debounce, cancel stale requests |
+| `src/hooks/useHashRoute.js` | Reads the post slug from the URL hash |
+| `src/components/Header.jsx` | Logo, "About this demo" button, live or snapshot badge |
+| `src/components/CategoryFilter.jsx` | Category chips |
+| `src/components/PostList.jsx`, `PostCard.jsx` | Grid of posts, featured first card |
+| `src/components/PostPage.jsx` | Single post with sanitized HTML |
+| `src/components/DemoModal.jsx` | Explains snapshot vs live mode |
+| `src/utils/post.js` | Pure helpers: image, category, date, reading time, `sanitize` (DOMPurify) |
+| `src/index.css` | Design: light and dark theme, layout, components |
+| `src/test/` | Test setup and fixtures |
+| `public/posts.json`, `categories.json` | Snapshot data in the WordPress API shape |
+| `public/img/` | Cover images used by the snapshot posts |
+| `tests/e2e/` | Playwright tests; WordPress is mocked at the network level |
+| `docs/screenshots/` | Images used in this README |
+| `.github/workflows/ci.yml` | CI pipeline |
+
+### Data flow
+
+```mermaid
+flowchart LR
+  WP[("WordPress<br/>posts, categories, media")] -->|"REST API<br/>/wp-json/wp/v2"| API["api/wp.js"]
+  SNAP[("public/*.json<br/>snapshot")] -.->|"fallback when<br/>WordPress is down"| API
+  API --> HOOKS["hooks/useWpData.js<br/>loading, debounce, cancel"]
+  HOOKS --> APP["App.jsx"]
+  APP --> LIST["PostList / PostCard"]
+  APP --> POST["PostPage"]
+  APP --> HEADER["Header<br/>live or snapshot badge"]
+  UTILS["utils/post.js<br/>helpers + sanitize"] --> LIST
+  UTILS --> POST
 ```
-src/
-  api/          WordPress REST client with snapshot fallback
-  components/   Header, CategoryFilter, PostList, PostCard, PostPage
-  hooks/        Data loading and hash routing
-  utils/        Post helpers and HTML sanitizing
-  test/         Test setup and fixtures
-public/
-  posts.json, categories.json   Snapshot data in WordPress API shape
-tests/e2e/      Playwright tests (WordPress is mocked)
-```
+
+Reading the diagram: a component never calls WordPress. It gets ready data from a hook, the hook asks the API layer, and the API layer decides between WordPress and the snapshot. The `live` flag travels back up and drives the badge.
 
 ## Architecture
 
