@@ -1,4 +1,4 @@
-export default function Header({ live }) {
+export default function Header({ live, onAbout }) {
   const state = live === null ? 'loading' : live ? 'live' : 'snapshot'
   const label = live === null ? 'loading…' : live ? 'live WP API' : 'snapshot'
   return (
@@ -10,10 +10,15 @@ export default function Header({ live }) {
             Blog<b>.</b>headless
           </span>
         </a>
-        <span className={`badge badge--${state}`}>
-          <span className="badge__dot" aria-hidden="true" />
-          {label}
-        </span>
+        <div className="header__actions">
+          <button className="about" type="button" onClick={onAbout}>
+            About this demo
+          </button>
+          <span className={`badge badge--${state}`}>
+            <span className="badge__dot" aria-hidden="true" />
+            {label}
+          </span>
+        </div>
       </div>
     </header>
   )

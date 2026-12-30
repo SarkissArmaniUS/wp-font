@@ -3,6 +3,11 @@ import { posts, wordpressDown, wordpressUp } from './helpers'
 
 const cards = (page) => page.locator('a.card')
 
+// Skip the first-visit notice in these tests.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('demo-notice-seen', '1'))
+})
+
 test.describe('snapshot mode (WordPress unreachable)', () => {
   test.beforeEach(async ({ page }) => {
     await wordpressDown(page)
