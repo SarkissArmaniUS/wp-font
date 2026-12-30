@@ -72,6 +72,13 @@ describe('PostPage', () => {
     expect(screen.getByText('Full content')).toBeInTheDocument()
   })
 
+  it('keeps the card markup of the plugin GitHub block', () => {
+    const html =
+      '<div class="wp-block-wpfront-github-repo wppr-github"><a class="wppr-github__name" href="https://github.com/o/n">o/n</a></div>'
+    render(<PostPage post={makePost({ content: { rendered: html } })} loading={false} />)
+    expect(screen.getByRole('link', { name: 'o/n' })).toHaveAttribute('href', 'https://github.com/o/n')
+  })
+
   it('strips scripts from post content', () => {
     const post = makePost({ content: { rendered: '<p>Safe</p><script>window.hacked = 1</script>' } })
     const { container } = render(<PostPage post={post} loading={false} />)

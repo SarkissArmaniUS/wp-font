@@ -20,6 +20,7 @@ define( 'WPPR_PATH', plugin_dir_path( __FILE__ ) );
 require_once WPPR_PATH . 'includes/class-wppr-installer.php';
 require_once WPPR_PATH . 'includes/class-wppr-repository.php';
 require_once WPPR_PATH . 'includes/class-wppr-cache.php';
+require_once WPPR_PATH . 'includes/class-wppr-github.php';
 require_once WPPR_PATH . 'includes/class-wppr-rest-controller.php';
 require_once WPPR_PATH . 'includes/class-wppr-block.php';
 
