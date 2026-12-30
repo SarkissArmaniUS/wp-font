@@ -43,3 +43,11 @@ jobs:
           tools: composer
       - run: composer install --no-interaction --prefer-dist
       - run: composer lint
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugin/wp-post-reactions/package-lock.json
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run build

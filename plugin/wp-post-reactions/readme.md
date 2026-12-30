@@ -2,23 +2,30 @@
 
 WordPress plugin for the WP Front demo. Visitors react to a post; counts are stored in the plugin's own table and served through a custom REST route.
 
-Status: work in progress. Done so far: plugin bootstrap, database table, coding standards.
+Status: table, repository, cache, REST route and the Gutenberg block are done.
 
-## Planned features
+## Features
 
 - Own table `wp_wpfront_reactions` created with `dbDelta` on activation
-- REST route `wpfront/v1/reactions/{post_id}` (read counts, add a reaction) with `permission_callback` and validation
-- Cached counters with transients
-- Gutenberg block "Reactions" (`block.json` + React)
+- REST route `wpfront/v1/reactions/{post_id}`: `GET` counters, `POST` add or change a reaction, `DELETE` remove it. Input is validated, writes are rate limited
+- Counters cached with transients and flushed on every change
+- Gutenberg block "Post Reactions" (`block.json`, React editor component, server-side `render.php`)
 
 ## Development
 
-Requires PHP 7.4+ and Composer.
+Requires PHP 7.4+, Composer and Node.js 22+.
 
 ```bash
 composer install
 composer lint        # WordPress coding standards (PHPCS)
 composer lint:fix    # auto-fix what can be fixed
+
+npm install
+npm run build        # builds the block into build/ (not committed)
+npm run start        # rebuild on change
+npm run lint:js      # lint the block code
 ```
+
+The block is registered only when `build/` exists, so run `npm run build` before activating the plugin.
 
 To try it in Local, symlink this folder into `wp-content/plugins` and activate the plugin in the admin.

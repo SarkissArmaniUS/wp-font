@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpfront/reactions",
+	"version": "0.1.0",
+	"title": "Post Reactions",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Shows how visitors reacted to the post.",
+	"textdomain": "wp-post-reactions",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "What do you think?"
+		}
+	},
+	"usesContext": [ "postId" ],
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}
