@@ -35,7 +35,7 @@ export default function DemoModal({ onClose }) {
         </h3>
         <p>
           When the app can reach a WordPress REST API, the badge turns green and posts come straight from that site.
-          This runs locally against WordPress (Local by Flywheel) and can be shown on request.
+          This runs locally against WordPress (Local by Flywheel) and can be shown on request. With the custom reactions plugin active, post pages also get working reaction buttons.
         </p>
 
         <button className="modal__btn" type="button" onClick={onClose} autoFocus>

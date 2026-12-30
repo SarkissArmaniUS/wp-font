@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { posts, wordpressDown, wordpressUp } from './helpers'
+import { posts, reactionsPlugin, reactionsPluginMissing, wordpressDown, wordpressUp } from './helpers'
 
 const cards = (page) => page.locator('a.card')
 
@@ -65,5 +65,52 @@ test.describe('live mode (WordPress mocked)', () => {
     await page.goto('/')
     await expect(cards(page)).toHaveCount(3)
     await expect(page.getByText('live WP API')).toBeVisible()
+  })
+})
+
+test.describe('reactions', () => {
+  const postUrl = '/#/post/react-hooks-data-fetching'
+
+  test('are explained but not clickable in snapshot mode', async ({ page }) => {
+    await wordpressDown(page)
+    await page.goto(postUrl)
+    await expect(page.getByText(/need a live WordPress/)).toBeVisible()
+    await expect(page.getByRole('button', { name: /Like/ })).toHaveCount(0)
+  })
+
+  test('can be added, changed and removed with the plugin', async ({ page }) => {
+    await wordpressUp(page)
+    await reactionsPlugin(page)
+    await page.goto(postUrl)
+
+    const like = page.getByRole('button', { name: /Like/ })
+    const love = page.getByRole('button', { name: /Love/ })
+
+    await expect(page.getByText('Be the first to react')).toBeVisible()
+
+    await like.click()
+    await expect(like).toHaveAttribute('aria-pressed', 'true')
+    await expect(like).toContainText('1')
+    await expect(page.getByText('1 reaction', { exact: true })).toBeVisible()
+
+    await love.click()
+    await expect(love).toHaveAttribute('aria-pressed', 'true')
+    await expect(like).toContainText('0')
+    await expect(page.getByText('1 reaction', { exact: true })).toBeVisible()
+
+    await love.click()
+    await expect(love).toHaveAttribute('aria-pressed', 'false')
+    await expect(love).toContainText('0')
+    await expect(page.getByText('Be the first to react')).toBeVisible()
+  })
+
+  test('are hidden when WordPress has no plugin', async ({ page }) => {
+    await wordpressUp(page)
+    await reactionsPluginMissing(page)
+    await page.goto(postUrl)
+
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Reactions' })).toHaveCount(0)
+    await expect(page.getByText(/need a live WordPress/)).toHaveCount(0)
   })
 })

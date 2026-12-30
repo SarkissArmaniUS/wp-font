@@ -15,3 +15,11 @@ export const readingTime = (post) => {
 
 // Always sanitize external HTML before rendering it.
 export const sanitize = (html) => DOMPurify.sanitize(html)
+
+// WordPress renders the reactions block into the post body. React shows its own live
+// version, so the static copy is removed to avoid a duplicate with stale counters.
+export const stripReactionsBlock = (html) => {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll('.wp-block-wpfront-reactions').forEach((el) => el.remove())
+  return doc.body.innerHTML
+}

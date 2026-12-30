@@ -23,3 +23,36 @@ export async function wordpressUp(page, livePosts = posts) {
     await route.fulfill({ json: body, headers: cors })
   })
 }
+
+// Simulates the reactions plugin with in-memory state for one visitor.
+export async function reactionsPlugin(page) {
+  const counts = { like: 0, love: 0, insight: 0 }
+  let mine = null
+  const headers = {
+    ...cors,
+    'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+  }
+
+  await page.route('http://wp.test/wp-json/wpfront/v1/reactions/*', async (route) => {
+    const request = route.request()
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    if (request.method() === 'POST') {
+      if (mine) counts[mine] -= 1
+      mine = request.postDataJSON().reaction
+      counts[mine] += 1
+    }
+    if (request.method() === 'DELETE') {
+      if (mine) counts[mine] -= 1
+      mine = null
+    }
+    await route.fulfill({ json: { post_id: 1, counts: { ...counts }, mine }, headers })
+  })
+}
+
+// Simulates a live WordPress without the plugin: the route does not exist.
+export async function reactionsPluginMissing(page) {
+  await page.route('http://wp.test/wp-json/wpfront/**', (route) =>
+    route.fulfill({ status: 404, json: { code: 'rest_no_route' }, headers: cors }),
+  )
+}
