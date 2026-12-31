@@ -80,6 +80,43 @@ class WPPR_REST_Controller {
 				),
 			)
 		);
+
+		// Editor preview for the GitHub block. Limited to people who can edit posts.
+		register_rest_route(
+			self::API_NAMESPACE,
+			'/github-repo',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'get_github_repo' ),
+				'permission_callback' => array( __CLASS__, 'can_edit_posts' ),
+				'args'                => array(
+					'repo' => array(
+						'required'          => true,
+						'type'              => 'string',
+						'validate_callback' => array( 'WPPR_GitHub', 'is_valid_repo' ),
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Permission check for editor-only routes.
+	 *
+	 * @return bool
+	 */
+	public static function can_edit_posts() {
+		return current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * GET: repository data from GitHub (cached).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function get_github_repo( $request ) {
+		return rest_ensure_response( WPPR_GitHub::get_repo( $request['repo'] ) );
 	}
 
 	/**

@@ -10,6 +10,7 @@ Status: table, repository, cache, REST route and the Gutenberg block are done.
 - REST route `wpfront/v1/reactions/{post_id}`: `GET` counters, `POST` add or change a reaction, `DELETE` remove it. Input is validated, writes are rate limited
 - Counters cached with transients and flushed on every change
 - Gutenberg block "Post Reactions" (`block.json`, React editor component, server-side `render.php`)
+- Gutenberg block "GitHub Repository": a card with live data from the GitHub API. The request runs on the server (`wp_remote_get`, 5 second timeout), the result is cached for an hour and failures for five minutes, and the editor preview uses an editors-only REST route. An optional `WPPR_GITHUB_TOKEN` constant in `wp-config.php` raises the API rate limit
 
 ## Development
 

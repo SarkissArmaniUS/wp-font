@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpfront/github-repo",
+	"version": "0.1.0",
+	"title": "GitHub Repository",
+	"category": "widgets",
+	"icon": "editor-code",
+	"description": "Shows a card with live data from the GitHub API.",
+	"textdomain": "wp-post-reactions",
+	"attributes": {
+		"repo": {
+			"type": "string",
+			"default": "SarkissArmaniUS/wp-font"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

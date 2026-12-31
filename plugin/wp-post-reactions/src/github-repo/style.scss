@@ -1,0 +1,29 @@
+.wppr-github {
+	padding: 1rem 1.25rem;
+	border: 1px solid #e2e6f0;
+	border-radius: 12px;
+
+	&__name {
+		font-weight: 700;
+	}
+
+	&__desc {
+		margin: 0.4rem 0 0.6rem;
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.9rem;
+	}
+
+	&__hint {
+		margin: 0.5rem 0 0;
+		color: #5b6478;
+		font-size: 0.9rem;
+	}
+}

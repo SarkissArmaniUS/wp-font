@@ -1,6 +1,6 @@
 <?php
 /**
- * Registers the Reactions block.
+ * Registers the plugin blocks.
  *
  * @package WPPostReactions
  */
@@ -22,15 +22,17 @@ class WPPR_Block {
 	}
 
 	/**
-	 * Registers the block when the build output exists.
+	 * Registers each block that exists in the build output.
 	 *
 	 * @return void
 	 */
 	public static function register() {
-		$dir = WPPR_PATH . 'build/reactions';
+		foreach ( array( 'reactions', 'github-repo' ) as $name ) {
+			$dir = WPPR_PATH . 'build/' . $name;
 
-		if ( file_exists( $dir . '/block.json' ) ) {
-			register_block_type( $dir );
+			if ( file_exists( $dir . '/block.json' ) ) {
+				register_block_type( $dir );
+			}
 		}
 	}
 }
