@@ -50,7 +50,8 @@ test.describe('snapshot mode (WordPress unreachable)', () => {
   test('sets the page title and social tags for a post', async ({ page }) => {
     await expect(page).toHaveTitle('Blog.headless: headless WordPress + React')
     await cards(page).first().click()
-    const heading = await page.getByRole('heading', { level: 1 }).textContent()
+    // The post heading is inside the article, so this waits for the post page, not the home hero.
+    const heading = await page.locator('article h1').textContent()
     await expect(page).toHaveTitle(`${heading} | Blog.headless`)
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /#\/post\//)
