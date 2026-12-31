@@ -55,3 +55,13 @@ export async function fetchPostBySlug(slug) {
     return { data: all.find((p) => p.slug === slug) ?? null, live: false }
   }
 }
+
+export async function fetchWatches() {
+  try {
+    const data = await fromWp('watches?per_page=12&orderby=date&order=asc')
+    return { data, live: true }
+  } catch (e) {
+    console.warn('WP unreachable, using watches.json', e)
+    return { data: await getJson('/watches.json'), live: false }
+  }
+}

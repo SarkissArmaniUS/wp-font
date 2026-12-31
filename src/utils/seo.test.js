@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SITE_URL, buildMeta, truncate } from './seo'
+import { SITE_URL, buildMeta, buildWatchesMeta, truncate } from './seo'
 import { makePost } from '../test/fixtures'
 
 describe('truncate', () => {
@@ -46,5 +46,14 @@ describe('buildMeta', () => {
   it('adds dateModified only when the post has it', () => {
     expect(buildMeta(makePost()).jsonLd).not.toHaveProperty('dateModified')
     expect(buildMeta(makePost({ modified: '2026-10-09T10:00:00' })).jsonLd.dateModified).toBe('2026-10-09T10:00:00')
+  })
+})
+
+describe('buildWatchesMeta', () => {
+  it('describes the watches page', () => {
+    const meta = buildWatchesMeta()
+    expect(meta.title).toBe('Watches | Blog.headless')
+    expect(meta.canonical).toBe(`${SITE_URL}/#/watches`)
+    expect(meta.jsonLd['@type']).toBe('CollectionPage')
   })
 })
