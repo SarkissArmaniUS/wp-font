@@ -114,6 +114,36 @@ test.describe('reactions', () => {
     await expect(page.getByText('Be the first to react')).toBeVisible()
   })
 
+  test('animate in and end fully visible and clean', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await wordpressUp(page)
+    await reactionsPlugin(page)
+    await page.goto(postUrl)
+
+    const like = page.getByRole('button', { name: /Like/ })
+    await expect(like).toHaveCSS('opacity', '1')
+    // GSAP removes its inline styles when the animation ends.
+    await expect(like).not.toHaveAttribute('style', /.+/)
+
+    await like.click()
+    await expect(like).toHaveAttribute('aria-pressed', 'true')
+    await expect(like).not.toHaveAttribute('style', /.+/)
+    await expect(like.locator('strong')).not.toHaveAttribute('style', /.+/)
+  })
+
+  test('skip the animation when reduced motion is requested', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await wordpressUp(page)
+    await reactionsPlugin(page)
+    await page.goto(postUrl)
+
+    const like = page.getByRole('button', { name: /Like/ })
+    await expect(like).toBeVisible()
+    await expect(like).not.toHaveAttribute('style', /.+/)
+    await like.click()
+    await expect(like).toHaveAttribute('aria-pressed', 'true')
+  })
+
   test('are hidden when WordPress has no plugin', async ({ page }) => {
     await wordpressUp(page)
     await reactionsPluginMissing(page)

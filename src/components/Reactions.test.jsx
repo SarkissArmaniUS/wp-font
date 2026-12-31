@@ -2,6 +2,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Reactions from './Reactions'
+import { bumpNumber, popElement } from '../utils/motion'
+
+vi.mock('../utils/motion', () => ({
+  popElement: vi.fn(),
+  bumpNumber: vi.fn(),
+  staggerIn: vi.fn(() => () => {}),
+}))
 
 const base = {
   status: 'ready',
@@ -54,5 +61,18 @@ describe('Reactions', () => {
     render(<Reactions {...base} pending error="Could not save your reaction." />)
     expect(screen.getByRole('button', { name: /Like/ })).toBeDisabled()
     expect(screen.getByRole('alert')).toHaveTextContent('Could not save')
+  })
+
+  it('pops a button when its reaction is turned on, but not when it is removed', async () => {
+    const { rerender } = render(<Reactions {...base} mine="like" />)
+    await userEvent.click(screen.getByRole('button', { name: /Like/ }))
+    expect(popElement).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole('button', { name: /Love/ }))
+    expect(popElement).toHaveBeenCalledTimes(1)
+
+    bumpNumber.mockClear()
+    rerender(<Reactions {...base} mine="like" counts={{ like: 3, love: 0, insight: 5 }} />)
+    expect(bumpNumber).toHaveBeenCalledTimes(1)
   })
 })
