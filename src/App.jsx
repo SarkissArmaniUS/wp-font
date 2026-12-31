@@ -7,6 +7,8 @@ import DemoModal from './components/DemoModal'
 import { useCategories, usePost, usePosts } from './hooks/useWpData'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useReactions } from './hooks/useReactions'
+import { useDocumentMeta } from './hooks/useDocumentMeta'
+import { buildMeta } from './utils/seo'
 
 const SEEN_KEY = 'demo-notice-seen'
 
@@ -29,6 +31,8 @@ export default function App() {
 
   const single = usePost(slug)
   const reactions = useReactions(single.post?.id, single.live)
+  // A post page gets its own metadata; the list and the loading state use the site defaults.
+  useDocumentMeta(buildMeta(slug ? single.post : null))
 
   const closeNotice = () => {
     setNoticeOpen(false)
