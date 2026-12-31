@@ -3,12 +3,13 @@ import Header from './components/Header'
 import CategoryFilter from './components/CategoryFilter'
 import PostList from './components/PostList'
 import PostPage from './components/PostPage'
+import WatchesPage from './components/WatchesPage'
 import DemoModal from './components/DemoModal'
-import { useCategories, usePost, usePosts } from './hooks/useWpData'
+import { useCategories, usePost, usePosts, useWatches } from './hooks/useWpData'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useReactions } from './hooks/useReactions'
 import { useDocumentMeta } from './hooks/useDocumentMeta'
-import { buildMeta } from './utils/seo'
+import { buildMeta, buildWatchesMeta } from './utils/seo'
 
 const SEEN_KEY = 'demo-notice-seen'
 
@@ -22,7 +23,7 @@ function wasSeen() {
 }
 
 export default function App() {
-  const slug = useHashRoute()
+  const { name: page, slug } = useHashRoute()
   const [categoryId, setCategoryId] = useState(0)
   const [search, setSearch] = useState('')
   const [noticeOpen, setNoticeOpen] = useState(() => !wasSeen())
@@ -30,9 +31,10 @@ export default function App() {
   const { posts, live, loading, error } = usePosts({ categoryId, search })
 
   const single = usePost(slug)
+  const watches = useWatches(page === 'watches')
   const reactions = useReactions(single.post?.id, single.live)
-  // A post page gets its own metadata; the list and the loading state use the site defaults.
-  useDocumentMeta(buildMeta(slug ? single.post : null))
+  // Each page gets its own metadata; the list and the loading state use the site defaults.
+  useDocumentMeta(page === 'watches' ? buildWatchesMeta() : buildMeta(page === 'post' ? single.post : null))
 
   const closeNotice = () => {
     setNoticeOpen(false)
@@ -45,11 +47,17 @@ export default function App() {
 
   return (
     <>
-      <Header live={slug ? single.live : live} onAbout={() => setNoticeOpen(true)} />
+      <Header
+        live={page === 'post' ? single.live : page === 'watches' ? watches.live : live}
+        current={page}
+        onAbout={() => setNoticeOpen(true)}
+      />
       {noticeOpen && <DemoModal onClose={closeNotice} />}
       <main className="wrap">
-        {slug ? (
+        {page === 'post' ? (
           <PostPage post={single.post} loading={single.loading} reactions={reactions} />
+        ) : page === 'watches' ? (
+          <WatchesPage watches={watches.watches} loading={watches.loading} error={watches.error} />
         ) : (
           <>
             <section className="hero">

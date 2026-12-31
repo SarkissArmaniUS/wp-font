@@ -39,6 +39,17 @@ describe('Header badge', () => {
   })
 })
 
+describe('Header navigation', () => {
+  it('marks the current page', () => {
+    const { rerender } = render(<Header live current="watches" />)
+    expect(screen.getByRole('link', { name: 'Watches' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Articles' })).not.toHaveAttribute('aria-current')
+
+    rerender(<Header live current="home" />)
+    expect(screen.getByRole('link', { name: 'Articles' })).toHaveAttribute('aria-current', 'page')
+  })
+})
+
 describe('PostList', () => {
   it('renders loading, error and empty states', () => {
     const { rerender } = render(<PostList posts={[]} loading error={null} />)

@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react'
 
-// Minimal hash router: "#/post/slug" -> slug, otherwise null.
+// Minimal hash router: "#/post/slug" -> post, "#/watches" -> watches, anything else -> home.
 const read = () => {
-  const m = window.location.hash.match(/^#\/post\/(.+)$/)
-  return m ? decodeURIComponent(m[1]) : null
+  const hash = window.location.hash
+  const post = hash.match(/^#\/post\/(.+)$/)
+  if (post) return { name: 'post', slug: decodeURIComponent(post[1]) }
+  if (hash === '#/watches') return { name: 'watches', slug: null }
+  return { name: 'home', slug: null }
 }
 
 export function useHashRoute() {
-  const [slug, setSlug] = useState(read)
+  const [route, setRoute] = useState(read)
   useEffect(() => {
-    const onChange = () => setSlug(read())
+    const onChange = () => setRoute(read())
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
-  return slug
+  return route
 }

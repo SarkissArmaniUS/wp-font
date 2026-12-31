@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { fetchCategories, fetchPostBySlug, fetchPosts } from '../api/wp'
+import { fetchCategories, fetchPostBySlug, fetchPosts, fetchWatches } from '../api/wp'
+import { normalizeWatch } from '../utils/watch'
 
 export function useCategories() {
   const [categories, setCategories] = useState([])
@@ -61,4 +62,26 @@ export function usePost(slug) {
   // Loading until the stored result belongs to the requested slug.
   const ready = state.slug === slug
   return { post: ready ? state.post : null, live: ready ? state.live : null, loading: !ready }
+}
+
+// Loads the watches only while their page is open.
+export function useWatches(enabled) {
+  const [state, setState] = useState({ watches: [], live: null, loading: true, error: null })
+
+  useEffect(() => {
+    if (!enabled) return
+    let ignore = false
+    fetchWatches()
+      .then(({ data, live }) => {
+        if (!ignore) setState({ watches: data.map(normalizeWatch), live, loading: false, error: null })
+      })
+      .catch((error) => {
+        if (!ignore) setState({ watches: [], live: false, loading: false, error })
+      })
+    return () => {
+      ignore = true
+    }
+  }, [enabled])
+
+  return state
 }

@@ -4,6 +4,7 @@ const read = (name) => JSON.parse(readFileSync(new URL(`../../public/${name}`, i
 
 export const posts = read('posts.json')
 export const categories = read('categories.json')
+export const watches = read('watches.json')
 
 const cors = { 'access-control-allow-origin': '*' }
 
@@ -13,11 +14,12 @@ export async function wordpressDown(page) {
 }
 
 // Simulates a live WordPress that answers with the given posts.
-export async function wordpressUp(page, livePosts = posts) {
+export async function wordpressUp(page, livePosts = posts, liveWatches = watches) {
   await page.route('http://wp.test/wp-json/wp/v2/**', async (route) => {
     const url = new URL(route.request().url())
     let body = livePosts
     if (url.pathname.endsWith('/categories')) body = categories
+    if (url.pathname.endsWith('/watches')) body = liveWatches
     const slug = url.searchParams.get('slug')
     if (slug) body = livePosts.filter((p) => p.slug === slug)
     await route.fulfill({ json: body, headers: cors })

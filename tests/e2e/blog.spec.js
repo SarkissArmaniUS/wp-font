@@ -36,12 +36,12 @@ test.describe('snapshot mode (WordPress unreachable)', () => {
 
   test('opens a post and keeps it after a reload', async ({ page }) => {
     await cards(page).first().click()
-    const title = page.getByRole('heading', { level: 1 })
     await expect(page).toHaveURL(/#\/post\//)
-    const text = await title.textContent()
+    // The post heading is inside the article, so this waits for the post page, not the home hero.
+    const text = await page.locator('article h1').textContent()
 
     await page.reload()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(text)
+    await expect(page.locator('article h1')).toHaveText(text)
 
     await page.getByRole('link', { name: /All articles/ }).click()
     await expect(cards(page)).toHaveCount(posts.length)

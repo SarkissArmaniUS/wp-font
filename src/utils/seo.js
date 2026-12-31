@@ -1,3 +1,5 @@
+import { htmlToText as textOf } from './post'
+
 // Builds the page metadata (title, description, social tags, JSON-LD) from a post or the home page.
 export const SITE_NAME = 'Blog.headless'
 const HOME_TITLE = `${SITE_NAME}: headless WordPress + React`
@@ -7,11 +9,6 @@ const HOME_DESCRIPTION = 'Headless WordPress + React: posts, categories and imag
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://wp-font.vercel.app').replace(/\/$/, '')
 
 const DEFAULT_IMAGE = `${SITE_URL}/og-default.png`
-
-const textOf = (html) => {
-  const doc = new DOMParser().parseFromString(html ?? '', 'text/html')
-  return (doc.body.textContent ?? '').replace(/\s+/g, ' ').trim()
-}
 
 // Search engines show about 160 characters, so longer text is cut at a word boundary.
 export const truncate = (text, max = 160) => {
@@ -63,5 +60,18 @@ export function buildMeta(post) {
       ...(post.modified && { dateModified: post.modified }),
       mainEntityOfPage: canonical,
     },
+  }
+}
+
+export function buildWatchesMeta() {
+  const description = '3D watch models in Three.js. Names, prices and colors come from a WordPress custom post type.'
+  const canonical = `${SITE_URL}/#/watches`
+  return {
+    title: `Watches | ${SITE_NAME}`,
+    description,
+    canonical,
+    image: DEFAULT_IMAGE,
+    type: 'website',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Watches', description, url: canonical },
   }
 }

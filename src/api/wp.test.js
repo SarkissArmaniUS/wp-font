@@ -108,3 +108,26 @@ describe('fetchCategories', () => {
     expect(result.data[0].name).toBe('Technology')
   })
 })
+
+describe('fetchWatches', () => {
+  it('reads the Watch post type from WordPress', async () => {
+    fetchMock.mockResolvedValue(jsonResponse([{ id: 1 }]))
+    const { fetchWatches } = await loadApi()
+
+    const result = await fetchWatches()
+
+    expect(new URL(fetchMock.mock.calls[0][0]).pathname).toBe('/wp-json/wp/v2/watches')
+    expect(result).toEqual({ data: [{ id: 1 }], live: true })
+  })
+
+  it('falls back to watches.json when WordPress is unreachable', async () => {
+    fetchMock.mockRejectedValueOnce(new Error('network')).mockResolvedValueOnce(jsonResponse([{ id: 9001 }]))
+    const { fetchWatches } = await loadApi()
+
+    const result = await fetchWatches()
+
+    expect(fetchMock.mock.calls[1][0]).toBe('/watches.json')
+    expect(result).toEqual({ data: [{ id: 9001 }], live: false })
+  })
+})
+

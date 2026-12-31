@@ -1,4 +1,4 @@
-export default function Header({ live, onAbout }) {
+export default function Header({ live, onAbout, current = 'home' }) {
   const state = live === null ? 'loading' : live ? 'live' : 'snapshot'
   const label = live === null ? 'loading…' : live ? 'live WP API' : 'snapshot'
   return (
@@ -10,6 +10,14 @@ export default function Header({ live, onAbout }) {
             Blog<b>.</b>headless
           </span>
         </a>
+        <nav className="nav" aria-label="Main">
+          <a className="nav__link" href="#/" aria-current={current === 'home' ? 'page' : undefined}>
+            Articles
+          </a>
+          <a className="nav__link" href="#/watches" aria-current={current === 'watches' ? 'page' : undefined}>
+            Watches
+          </a>
+        </nav>
         <div className="header__actions">
           <button className="about" type="button" onClick={onAbout}>
             About this demo

@@ -23,3 +23,9 @@ export const stripReactionsBlock = (html) => {
   doc.querySelectorAll('.wp-block-wpfront-reactions').forEach((el) => el.remove())
   return doc.body.innerHTML
 }
+
+// Plain text of an HTML fragment, used for titles and descriptions.
+export const htmlToText = (html) => {
+  const doc = new DOMParser().parseFromString(html ?? '', 'text/html')
+  return (doc.body.textContent ?? '').replace(/\s+/g, ' ').trim()
+}
