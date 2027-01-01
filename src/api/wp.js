@@ -58,7 +58,7 @@ export async function fetchPostBySlug(slug) {
 
 export async function fetchWatches() {
   try {
-    const data = await fromWp('watches?per_page=12&orderby=date&order=asc')
+    const data = await fromWp('watches?per_page=12&orderby=date&order=desc')
     return { data, live: true }
   } catch (e) {
     console.warn('WP unreachable, using watches.json', e)

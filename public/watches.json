@@ -1,34 +1,21 @@
 [
   {
-    "id": 9001,
-    "slug": "classic-steel",
+    "id": 9004,
+    "slug": "chronograph",
     "title": {
-      "rendered": "Classic Steel"
+      "rendered": "Chronograph"
     },
     "excerpt": {
-      "rendered": "<p>A brushed steel case with an ivory dial and a brown leather strap. A calm everyday watch.</p>"
+      "rendered": "<p>A detailed chronograph with a carbon-textured strap and a moving second hand. This one is a real 3D model file, not built in code.</p>"
     },
     "meta": {
-      "wppr_price": 249,
-      "wppr_case_color": "#c9ccd1",
-      "wppr_dial_color": "#f4f1ea",
-      "wppr_strap_color": "#5b3a29"
-    }
-  },
-  {
-    "id": 9002,
-    "slug": "midnight-black",
-    "title": {
-      "rendered": "Midnight Black"
-    },
-    "excerpt": {
-      "rendered": "<p>A dark gunmetal case, a black dial and a matching strap. Quiet and sharp.</p>"
-    },
-    "meta": {
-      "wppr_price": 329,
-      "wppr_case_color": "#3a3f48",
-      "wppr_dial_color": "#0f1218",
-      "wppr_strap_color": "#1b1d22"
+      "wppr_price": 389,
+      "wppr_case_color": "#2b2d31",
+      "wppr_dial_color": "#14171c",
+      "wppr_strap_color": "#1b1b1b",
+      "wppr_model_url": "/models/chronograph/chronograph.glb",
+      "wppr_model_credit": "Chronograph Watch by Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0, based on a model by graphiccompressor",
+      "wppr_model_lite_url": "/models/chronograph/chronograph-lite.glb"
     }
   },
   {
@@ -48,22 +35,35 @@
     }
   },
   {
-    "id": 9004,
-    "slug": "chronograph",
+    "id": 9002,
+    "slug": "midnight-black",
     "title": {
-      "rendered": "Chronograph"
+      "rendered": "Midnight Black"
     },
     "excerpt": {
-      "rendered": "<p>A detailed chronograph with a carbon-textured strap and a moving second hand. This one is a real 3D model file, not built in code.</p>"
+      "rendered": "<p>A dark gunmetal case, a black dial and a matching strap. Quiet and sharp.</p>"
     },
     "meta": {
-      "wppr_price": 389,
-      "wppr_case_color": "#2b2d31",
-      "wppr_dial_color": "#14171c",
-      "wppr_strap_color": "#1b1b1b",
-      "wppr_model_url": "/models/chronograph/chronograph.glb",
-      "wppr_model_credit": "Chronograph Watch by Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0, based on a model by graphiccompressor",
-      "wppr_model_lite_url": "/models/chronograph/chronograph-lite.glb"
+      "wppr_price": 329,
+      "wppr_case_color": "#3a3f48",
+      "wppr_dial_color": "#0f1218",
+      "wppr_strap_color": "#1b1d22"
+    }
+  },
+  {
+    "id": 9001,
+    "slug": "classic-steel",
+    "title": {
+      "rendered": "Classic Steel"
+    },
+    "excerpt": {
+      "rendered": "<p>A brushed steel case with an ivory dial and a brown leather strap. A calm everyday watch.</p>"
+    },
+    "meta": {
+      "wppr_price": 249,
+      "wppr_case_color": "#c9ccd1",
+      "wppr_dial_color": "#f4f1ea",
+      "wppr_strap_color": "#5b3a29"
     }
   }
 ]

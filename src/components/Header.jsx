@@ -18,7 +18,7 @@ export default function Header({ live, onAbout, current = 'home' }) {
           <a className="nav__link" href="#/watches" aria-current={current === 'watches' ? 'page' : undefined}>
             Collection
           </a>
-          <a className="nav__link" href="#/" aria-current={current === 'home' ? 'page' : undefined}>
+          <a className="nav__link" href="#/journal" aria-current={current === 'journal' ? 'page' : undefined}>
             Journal
           </a>
         </nav>

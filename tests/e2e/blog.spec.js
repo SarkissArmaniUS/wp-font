@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test.describe('snapshot mode (WordPress unreachable)', () => {
   test.beforeEach(async ({ page }) => {
     await wordpressDown(page)
-    await page.goto('/')
+    await page.goto('/#/journal')
   })
 
   test('shows all posts and the snapshot badge', async ({ page }) => {
@@ -37,7 +37,7 @@ test.describe('snapshot mode (WordPress unreachable)', () => {
   test('opens a post and keeps it after a reload', async ({ page }) => {
     await cards(page).first().click()
     await expect(page).toHaveURL(/#\/post\//)
-    // The post heading is inside the article, so this waits for the post page, not the home hero.
+    // The post heading is inside the article, so this waits for the post page, not another heading.
     const text = await page.locator('article h1').textContent()
 
     await page.reload()
@@ -50,7 +50,7 @@ test.describe('snapshot mode (WordPress unreachable)', () => {
   test('sets the page title and social tags for a post', async ({ page }) => {
     await expect(page).toHaveTitle('Kairos: watches and journal')
     await cards(page).first().click()
-    // The post heading is inside the article, so this waits for the post page, not the home hero.
+    // The post heading is inside the article, so this waits for the post page, not another heading.
     const heading = await page.locator('article h1').textContent()
     await expect(page).toHaveTitle(`${heading} | Kairos`)
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
@@ -72,7 +72,7 @@ test.describe('live mode (WordPress mocked)', () => {
   test('shows posts from the API with the live badge', async ({ page }) => {
     const live = posts.slice(0, 3)
     await wordpressUp(page, live)
-    await page.goto('/')
+    await page.goto('/#/journal')
     await expect(cards(page)).toHaveCount(3)
     await expect(page.getByText('live WP API')).toBeVisible()
   })
