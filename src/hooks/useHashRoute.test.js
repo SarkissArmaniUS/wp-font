@@ -7,7 +7,7 @@ afterEach(() => {
 })
 
 describe('useHashRoute', () => {
-  it('reads the home, post and watches routes', () => {
+  it('reads the home, post, watches and journal routes', () => {
     expect(renderHook(() => useHashRoute()).result.current).toEqual({ name: 'home', slug: null })
 
     window.location.hash = '#/post/hello%20world'
@@ -15,6 +15,9 @@ describe('useHashRoute', () => {
 
     window.location.hash = '#/watches'
     expect(renderHook(() => useHashRoute()).result.current).toEqual({ name: 'watches', slug: null })
+
+    window.location.hash = '#/journal'
+    expect(renderHook(() => useHashRoute()).result.current).toEqual({ name: 'journal', slug: null })
   })
 
   it('follows hash changes', () => {

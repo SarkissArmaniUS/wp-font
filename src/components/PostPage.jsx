@@ -6,14 +6,14 @@ export default function PostPage({ post, loading, reactions }) {
   if (!post) {
     return (
       <article className="article">
-        <a className="back" href="#/">← Back to the journal</a>
+        <a className="back" href="#/journal">← Back to the journal</a>
         <p className="status">Post not found.</p>
       </article>
     )
   }
   return (
     <article className="article">
-      <a className="back" href="#/">← Back to the journal</a>
+      <a className="back" href="#/journal">← Back to the journal</a>
       <div className="card__meta">
         <span className="tag">{getCategoryName(post)}</span>
         <span className="meta">{readingTime(post)} min read</span>

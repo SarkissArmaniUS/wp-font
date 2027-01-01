@@ -19,7 +19,7 @@ test.describe('watches page', () => {
 
     await expect(page).toHaveTitle('Collection | Kairos')
     await expect(page.getByRole('heading', { level: 1, name: 'Collection' })).toBeVisible()
-    await expect(watchHeading(page, 'Classic Steel')).toBeVisible()
+    await expect(watchHeading(page, 'Chronograph')).toBeVisible()
     await expect(page.getByText('snapshot')).toBeVisible()
 
     // Without WebGL the page shows a message instead of the canvas, which is a separate case.
@@ -28,6 +28,8 @@ test.describe('watches page', () => {
 
     const canvas = page.locator('.viewer canvas')
     await expect(canvas).toBeVisible()
+    // The newest watch is a real model file, so wait for it before comparing pictures.
+    await expect(page.getByText('Loading 3D model…')).toBeHidden({ timeout: 30000 })
     expect((await canvas.boundingBox()).height).toBeGreaterThan(200)
 
     // The hands and the slow sway move, so two shots of a working canvas differ.
@@ -69,7 +71,12 @@ test.describe('watches page', () => {
     await expect(nav(page).getByRole('link', { name: 'Collection' })).toHaveAttribute('aria-current', 'page')
 
     await nav(page).getByRole('link', { name: 'Journal' }).click()
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Precision')
+    await expect(page).toHaveURL(/#\/journal$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Journal')
+    await expect(nav(page).getByRole('link', { name: 'Journal' })).toHaveAttribute('aria-current', 'page')
+
+    await page.getByRole('link', { name: 'Kairos, home' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Built to')
     await expect(page).toHaveTitle('Kairos: watches and journal')
   })
 })
