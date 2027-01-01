@@ -4,13 +4,15 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildWatch } from '../three/buildWatch'
 import { loadWatchModel } from '../three/loadWatchModel'
+import { pickLoadPlan } from '../utils/network'
 
 // Renders the 3D watch. Loaded lazily, so Three.js is not part of the main bundle.
-export default function WatchViewer({ colors, modelUrl = '' }) {
+export default function WatchViewer({ colors, modelUrl = '', liteUrl = '' }) {
   const mountRef = useRef(null)
   const stateRef = useRef(null)
-  // Result of the last model download, so the loading note disappears when it is done.
-  const [loaded, setLoaded] = useState({ url: '', failed: false })
+  // Progress of the last model download. The key ties it to the files it belongs to.
+  const [view, setView] = useState({ key: '', phase: 'full' })
+  const key = `${modelUrl}|${liteUrl}`
   const { case: caseColor, dial, strap } = colors
 
   // The renderer, camera, controls and render loop are created once.
@@ -81,52 +83,101 @@ export default function WatchViewer({ colors, modelUrl = '' }) {
     }
   }, [])
 
-  // The model is rebuilt when the colors or the model file from WordPress change.
+  // The model is rebuilt when the colors or the model files from WordPress change.
   useEffect(() => {
     const state = stateRef.current
     let cancelled = false
     let current = null
 
-    const show = (model) => {
+    const swap = (model) => {
+      if (current) {
+        state.scene.remove(current.group)
+        current.dispose()
+      }
       current = model
       state.scene.add(model.group)
       state.model = model
     }
 
-    if (modelUrl) {
+    const fail = (error) => {
+      console.warn('Could not load the 3D model, showing the built watch', error)
+      if (cancelled) return
+      swap(buildWatch({ case: caseColor, dial, strap }))
+      setView({ key, phase: 'failed' })
+    }
+
+    // Replaces the light model with the full one, keeping the light one if the download fails.
+    const upgrade = async () => {
+      setView({ key, phase: 'upgrading' })
+      try {
+        const full = await loadWatchModel(modelUrl)
+        if (cancelled) return full.dispose()
+        swap(full)
+        setView({ key, phase: 'full' })
+      } catch (error) {
+        console.warn('Could not load the full model', error)
+        if (!cancelled) setView({ key, phase: 'upgrade-failed' })
+      }
+    }
+    state.upgrade = null
+
+    const plan = pickLoadPlan(Boolean(liteUrl))
+    if (!modelUrl) {
+      swap(buildWatch({ case: caseColor, dial, strap }))
+    } else if (plan === 'full') {
       loadWatchModel(modelUrl)
         .then((model) => {
           if (cancelled) return model.dispose()
-          show(model)
-          setLoaded({ url: modelUrl, failed: false })
+          swap(model)
+          setView({ key, phase: 'full' })
         })
-        .catch((error) => {
-          console.warn('Could not load the 3D model, showing the built watch', error)
-          if (cancelled) return
-          show(buildWatch({ case: caseColor, dial, strap }))
-          setLoaded({ url: modelUrl, failed: true })
-        })
+        .catch(fail)
     } else {
-      show(buildWatch({ case: caseColor, dial, strap }))
+      loadWatchModel(liteUrl)
+        .then((model) => {
+          if (cancelled) return model.dispose()
+          swap(model)
+          if (plan === 'lite-then-full') return upgrade()
+          // Data saver: wait until the visitor asks for the full textures.
+          state.upgrade = upgrade
+          setView({ key, phase: 'lite' })
+        })
+        .catch(fail)
     }
 
     return () => {
       cancelled = true
+      state.upgrade = null
       if (!current) return
       state.scene.remove(current.group)
       current.dispose()
       if (state.model === current) state.model = null
     }
-  }, [modelUrl, caseColor, dial, strap])
+  }, [key, modelUrl, liteUrl, caseColor, dial, strap])
 
-  const loading = modelUrl && loaded.url !== modelUrl
+  const loading = modelUrl && view.key !== key
+  const phase = view.key === key ? view.phase : ''
 
   return (
     <>
       <div className="viewer__canvas" ref={mountRef} />
       {loading && <p className="viewer__status">Loading 3D model…</p>}
-      {!loading && modelUrl && loaded.failed && (
+      {!loading && phase === 'failed' && (
         <p className="viewer__note">Could not load the model file, showing a simple watch.</p>
+      )}
+      {phase === 'upgrading' && (
+        <p className="viewer__note">Slow connection: lighter textures for now, the full quality is loading…</p>
+      )}
+      {phase === 'lite' && (
+        <p className="viewer__note">
+          Data saver is on, so lighter textures are shown.{' '}
+          <button className="viewer__btn" type="button" onClick={() => stateRef.current.upgrade?.()}>
+            Load full quality
+          </button>
+        </p>
+      )}
+      {phase === 'upgrade-failed' && (
+        <p className="viewer__note">Could not load the full quality, keeping the lighter textures.</p>
       )}
     </>
   )

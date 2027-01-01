@@ -1,9 +1,10 @@
 import { htmlToText as textOf } from './post'
+import { BRAND } from '../brand'
 
 // Builds the page metadata (title, description, social tags, JSON-LD) from a post or the home page.
-export const SITE_NAME = 'Blog.headless'
-const HOME_TITLE = `${SITE_NAME}: headless WordPress + React`
-const HOME_DESCRIPTION = 'Headless WordPress + React: posts, categories and images via the REST API.'
+export const SITE_NAME = BRAND
+const HOME_TITLE = `${SITE_NAME}: watches and journal`
+const HOME_DESCRIPTION = 'A demo watch brand: collection and journal from WordPress, shown by a React and Three.js front end.'
 
 // Public address of the front end, used for canonical and absolute image links.
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://wp-font.vercel.app').replace(/\/$/, '')
@@ -67,11 +68,11 @@ export function buildWatchesMeta() {
   const description = '3D watch models in Three.js. Names, prices and colors come from a WordPress custom post type.'
   const canonical = `${SITE_URL}/#/watches`
   return {
-    title: `Watches | ${SITE_NAME}`,
+    title: `Collection | ${SITE_NAME}`,
     description,
     canonical,
     image: DEFAULT_IMAGE,
     type: 'website',
-    jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Watches', description, url: canonical },
+    jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Collection', description, url: canonical },
   }
 }

@@ -19,7 +19,7 @@ export default function DemoModal({ onClose }) {
       >
         <h2 id="demo-title">About this demo</h2>
         <p>
-          A headless setup: WordPress stores the content, a separate React app renders it through the REST API.
+          A headless setup for a demo watch brand: WordPress stores the content, a separate React app renders it through the REST API.
         </p>
 
         <h3>

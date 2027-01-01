@@ -10,6 +10,7 @@ import { useHashRoute } from './hooks/useHashRoute'
 import { useReactions } from './hooks/useReactions'
 import { useDocumentMeta } from './hooks/useDocumentMeta'
 import { buildMeta, buildWatchesMeta } from './utils/seo'
+import { BRAND } from './brand'
 
 const SEEN_KEY = 'demo-notice-seen'
 
@@ -61,41 +62,74 @@ export default function App() {
         ) : (
           <>
             <section className="hero">
-              <p className="eyebrow">Headless WordPress + React</p>
-              <h1>
-                Content in WordPress.
-                <br />
-                <span className="gradient">Interface in React.</span>
-              </h1>
-              <p className="hero__lead">
-                Posts, categories and images travel through the REST API. This front end is a separate app with its
-                own design, tests and CI.
-              </p>
+              <div className="hero__text">
+                <p className="eyebrow">{BRAND} · Demo brand</p>
+                <h1>
+                  Precision,
+                  <br />
+                  in every moment.
+                </h1>
+                <p className="hero__lead">
+                  A demo watch brand. The collection and the journal live in WordPress and reach this React front end
+                  through the REST API.
+                </p>
+                <div className="hero__actions">
+                  <a className="btn" href="#/watches">
+                    Explore the collection
+                  </a>
+                  <a className="link" href="#journal">
+                    Read the journal
+                  </a>
+                </div>
+              </div>
+              <div className="hero__media">
+                <img
+                  className="hero__image"
+                  src="/hero-watch.webp"
+                  width="900"
+                  height="900"
+                  alt="A rugged gold and black chronograph watch"
+                />
+              </div>
+              <p className="hero__credit">3D model: Chronograph Watch by Eric Chadwick (DGG), CC BY 4.0</p>
+            </section>
+            <section className="journal" id="journal" aria-labelledby="journal-title">
+              <h2 id="journal-title" className="section-title">Journal</h2>
+              <div className="bar">
+                <CategoryFilter categories={categories} activeId={categoryId} onChange={setCategoryId} />
+                <input
+                  className="search"
+                  type="search"
+                  placeholder="Search…"
+                  aria-label="Search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+              <PostList posts={posts} loading={loading} error={error} />
+            </section>
+            <section className="built" aria-labelledby="built-title">
+              <h2 id="built-title" className="section-title">Under the hood</h2>
               <ul className="flow" aria-label="Data flow">
                 <li>WordPress</li>
                 <li className="flow__arrow" aria-hidden="true">→</li>
                 <li>REST API</li>
                 <li className="flow__arrow" aria-hidden="true">→</li>
-                <li>React</li>
+                <li>React + Three.js</li>
               </ul>
+              <p className="built__text">
+                Custom post type for watches, custom Gutenberg blocks and a reactions plugin on the WordPress side.
+                Tests and CI on the front end.
+              </p>
             </section>
-            <div className="bar">
-              <CategoryFilter categories={categories} activeId={categoryId} onChange={setCategoryId} />
-              <input
-                className="search"
-                type="search"
-                placeholder="Search…"
-                aria-label="Search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
-            <PostList posts={posts} loading={loading} error={error} />
           </>
         )}
       </main>
       <footer className="footer">
-        <div className="wrap">Demo: WordPress CMS + React via REST API</div>
+        <div className="wrap footer__row">
+          <span className="footer__brand">{BRAND}</span>
+          <span>A demo project, not a real brand. WordPress, React and Three.js.</span>
+        </div>
       </footer>
     </>
   )

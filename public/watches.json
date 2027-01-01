@@ -61,8 +61,9 @@
       "wppr_case_color": "#2b2d31",
       "wppr_dial_color": "#14171c",
       "wppr_strap_color": "#1b1b1b",
-      "wppr_model_url": "/models/chronograph/ChronographWatch.gltf",
-      "wppr_model_credit": "Chronograph Watch by Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0, based on a model by graphiccompressor"
+      "wppr_model_url": "/models/chronograph/chronograph.glb",
+      "wppr_model_credit": "Chronograph Watch by Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0, based on a model by graphiccompressor",
+      "wppr_model_lite_url": "/models/chronograph/chronograph-lite.glb"
     }
   }
 ]
