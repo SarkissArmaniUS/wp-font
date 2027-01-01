@@ -10,9 +10,9 @@ const og = (name) => document.head.querySelector(`meta[property="og:${name}"]`)?
 describe('useDocumentMeta', () => {
   it('writes the title, social tags, canonical link and JSON-LD', () => {
     renderHook(() => useDocumentMeta(buildMeta(makePost())))
-    expect(document.title).toBe('Hello world | Blog.headless')
+    expect(document.title).toBe('Hello world | Kairos')
     expect(meta('description')).toBe('Short excerpt')
-    expect(og('title')).toBe('Hello world | Blog.headless')
+    expect(og('title')).toBe('Hello world | Kairos')
     expect(og('type')).toBe('article')
     expect(meta('twitter:card')).toBe('summary_large_image')
     expect(document.head.querySelector('link[rel="canonical"]').getAttribute('href')).toContain('#/post/hello')
@@ -25,7 +25,7 @@ describe('useDocumentMeta', () => {
       initialProps: { post: makePost() },
     })
     rerender({ post: null })
-    expect(document.title).toBe('Blog.headless: headless WordPress + React')
+    expect(document.title).toBe('Kairos: watches and journal')
     expect(og('type')).toBe('website')
     expect(document.head.querySelectorAll('meta[property="og:title"]')).toHaveLength(1)
     expect(document.head.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)

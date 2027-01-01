@@ -21,6 +21,7 @@ export function normalizeWatch(raw) {
     description: htmlToText(raw.excerpt?.rendered) || htmlToText(raw.content?.rendered),
     price: Number.isFinite(price) && price > 0 ? price : 0,
     modelUrl: pickModelUrl(meta.wppr_model_url),
+    liteUrl: pickModelUrl(meta.wppr_model_lite_url),
     credit: typeof meta.wppr_model_credit === 'string' ? meta.wppr_model_credit.trim() : '',
     colors: {
       case: pickColor(meta.wppr_case_color, DEFAULT_COLORS.case),

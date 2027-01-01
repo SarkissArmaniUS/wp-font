@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('demo-notice-seen', '1'))
 })
 
+const nav = (page) => page.getByRole('navigation', { name: 'Main' })
 const watchHeading = (page, name) => page.getByRole('heading', { level: 2, name })
 
 test.describe('watches page', () => {
@@ -16,8 +17,8 @@ test.describe('watches page', () => {
     await wordpressDown(page)
     await page.goto('/#/watches')
 
-    await expect(page).toHaveTitle('Watches | Blog.headless')
-    await expect(page.getByRole('heading', { level: 1, name: 'Watches' })).toBeVisible()
+    await expect(page).toHaveTitle('Collection | Kairos')
+    await expect(page.getByRole('heading', { level: 1, name: 'Collection' })).toBeVisible()
     await expect(watchHeading(page, 'Classic Steel')).toBeVisible()
     await expect(page.getByText('snapshot')).toBeVisible()
 
@@ -63,12 +64,12 @@ test.describe('watches page', () => {
     await wordpressDown(page)
     await page.goto('/')
 
-    await page.getByRole('link', { name: 'Watches' }).click()
+    await nav(page).getByRole('link', { name: 'Collection' }).click()
     await expect(page).toHaveURL(/#\/watches$/)
-    await expect(page.getByRole('link', { name: 'Watches' })).toHaveAttribute('aria-current', 'page')
+    await expect(nav(page).getByRole('link', { name: 'Collection' })).toHaveAttribute('aria-current', 'page')
 
-    await page.getByRole('link', { name: 'Articles' }).click()
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Interface in React')
-    await expect(page).toHaveTitle('Blog.headless: headless WordPress + React')
+    await nav(page).getByRole('link', { name: 'Journal' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Precision')
+    await expect(page).toHaveTitle('Kairos: watches and journal')
   })
 })

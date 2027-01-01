@@ -18,6 +18,7 @@ describe('normalizeWatch', () => {
       description: 'Short text',
       price: 459.5,
       modelUrl: '',
+      liteUrl: '',
       credit: '',
       colors: { case: '#c9a24a', dial: '#14264a', strap: '#1f3a5f' },
     })
@@ -31,6 +32,8 @@ describe('normalizeWatch', () => {
     expect(withModel('javascript:alert(1)').modelUrl).toBe('')
     expect(withModel('a.glb').modelUrl).toBe('')
     expect(withModel('/models/a.glb').credit).toBe('Author, CC BY')
+    expect(normalizeWatch(raw({ meta: { wppr_model_lite_url: '/models/a-lite.glb' } })).liteUrl).toBe('/models/a-lite.glb')
+    expect(normalizeWatch(raw({ meta: { wppr_model_lite_url: 'javascript:x' } })).liteUrl).toBe('')
   })
 
   it('falls back to defaults for missing or invalid values', () => {

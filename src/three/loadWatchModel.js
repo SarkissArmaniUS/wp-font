@@ -1,5 +1,6 @@
 import { AnimationMixer, Box3, Group, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 
 // Size of the longest side, a bit smaller than the viewer so the whole watch fits.
 const TARGET_SIZE = 3.7
@@ -19,7 +20,9 @@ function disposeObject(root) {
 
 // Loads a glTF/GLB watch, centers it and scales it to the same size as the built watch.
 export async function loadWatchModel(url) {
-  const gltf = await new GLTFLoader().loadAsync(url)
+  // Models are compressed with meshopt, which the loader decodes with this small helper.
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  const gltf = await loader.loadAsync(url)
   const scene = gltf.scene
 
   const box = new Box3().setFromObject(scene)

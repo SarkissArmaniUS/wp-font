@@ -5,11 +5,16 @@ const gltf = { scene: null, animations: [] }
 const loadAsync = vi.fn(async () => gltf)
 vi.mock('three/addons/loaders/GLTFLoader.js', () => ({
   GLTFLoader: class {
+    setMeshoptDecoder() {
+      return this
+    }
     loadAsync(url) {
       return loadAsync(url)
     }
   },
 }))
+
+vi.mock('three/addons/libs/meshopt_decoder.module.js', () => ({ MeshoptDecoder: {} }))
 
 const { loadWatchModel } = await import('./loadWatchModel')
 

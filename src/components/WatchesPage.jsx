@@ -27,10 +27,10 @@ export default function WatchesPage({ watches, loading, error }) {
   return (
     <section className="watches">
       <header className="watches__head">
-        <p className="eyebrow">WordPress custom post type + Three.js</p>
-        <h1>Watches</h1>
+        <p className="eyebrow">The collection · 3D</p>
+        <h1>Collection</h1>
         <p className="hero__lead">
-          Name, price, colors and an optional 3D model file come from WordPress. Without a file, the watch is built in code.
+          Name, price and colors come from a WordPress custom post type. Turn and zoom each watch: it is rendered live with Three.js.
         </p>
       </header>
 
@@ -38,7 +38,7 @@ export default function WatchesPage({ watches, loading, error }) {
         <div className="viewer" role="img" aria-label={`3D model of ${current.name}`}>
           {webgl ? (
             <Suspense fallback={<p className="viewer__status">Loading 3D viewer…</p>}>
-              <WatchViewer colors={current.colors} modelUrl={current.modelUrl} />
+              <WatchViewer colors={current.colors} modelUrl={current.modelUrl} liteUrl={current.liteUrl} />
             </Suspense>
           ) : (
             <p className="viewer__status">Your browser cannot show 3D graphics (WebGL).</p>
