@@ -5,12 +5,13 @@ import PostList from './components/PostList'
 import PostPage from './components/PostPage'
 import WatchesPage from './components/WatchesPage'
 import ShowcasePage from './components/ShowcasePage'
+import ArchitecturePage from './components/ArchitecturePage'
 import DemoModal from './components/DemoModal'
 import { useCategories, usePost, usePosts, useWatches } from './hooks/useWpData'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useReactions } from './hooks/useReactions'
 import { useDocumentMeta } from './hooks/useDocumentMeta'
-import { buildMeta, buildWatchesMeta } from './utils/seo'
+import { buildHowItWorksMeta, buildMeta, buildWatchesMeta } from './utils/seo'
 import { BRAND } from './brand'
 
 const SEEN_KEY = 'demo-notice-seen'
@@ -36,7 +37,13 @@ export default function App() {
   const watches = useWatches(page === 'watches')
   const reactions = useReactions(single.post?.id, single.live)
   // Each page gets its own metadata; the list and the loading state use the site defaults.
-  useDocumentMeta(page === 'watches' ? buildWatchesMeta() : buildMeta(page === 'post' ? single.post : null))
+  useDocumentMeta(
+    page === 'watches'
+      ? buildWatchesMeta()
+      : page === 'how'
+        ? buildHowItWorksMeta()
+        : buildMeta(page === 'post' ? single.post : null),
+  )
 
   const closeNotice = () => {
     setNoticeOpen(false)
@@ -80,6 +87,8 @@ export default function App() {
             </div>
             <PostList posts={posts} loading={loading} error={error} />
           </section>
+        ) : page === 'how' ? (
+          <ArchitecturePage />
         ) : (
           <ShowcasePage />
         )}

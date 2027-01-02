@@ -106,6 +106,39 @@ h1, h2, h3 { font-weight: 400; }
 .flow__arrow { color: var(--muted); }
 @media (max-width: 600px) { .built { padding: 28px 22px; } }
 
+/* Architecture page */
+.arch { padding: 8px 0 56px; overflow-x: auto; }
+.arch__svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.arch__box rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.arch__box--wp rect { fill: var(--accent-soft); stroke: var(--accent); }
+.arch__box--app rect { fill: var(--bg-warm); stroke: var(--gold); }
+.arch__box--soft rect { fill: var(--bg-warm); stroke-dasharray: 5 4; }
+.arch__title { font-size: 17px; font-weight: 600; fill: var(--text); }
+.arch__line-text { font-size: 14px; fill: var(--muted); }
+.arch__caption { font-size: 12px; fill: var(--muted); }
+.arch__path { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.arch__path--dashed { stroke-dasharray: 5 4; stroke: var(--muted); }
+.arch__arrowhead { fill: var(--text); }
+.arch__lane { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.arch__steps text { font-size: 14px; fill: var(--text); }
+.arch__hint { display: none; margin: -40px 0 40px; font-size: 13px; color: var(--muted); }
+@media (max-width: 700px) { .arch__hint { display: block; } .nav__link { white-space: nowrap; } }
+.arch__section { margin: 0 0 64px; }
+.arch__steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 32px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.arch__steps-list li { counter-increment: step; padding-top: 16px; border-top: 1px solid var(--text); }
+.arch__steps-list li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--gold); }
+.arch__steps-list h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; }
+.arch__steps-list p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.arch__features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.arch__features li { padding: 18px 0; border-top: 1px solid var(--line); }
+.arch__features h3 { margin: 0 0 6px; font-size: 17px; font-weight: 500; }
+.arch__features p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.arch__parts { display: grid; gap: 0; margin: 0 0 28px; padding: 0; list-style: none; }
+.arch__parts li { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+.arch__parts code { min-width: 250px; font-size: 14px; }
+.arch__parts span { color: var(--muted); font-size: 15px; }
+.arch__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; }
+
 /* Filters */
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 4px 0 32px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -51,3 +51,10 @@ jobs:
       - run: npm ci
       - run: npm run lint:js
       - run: npm run build
+               - name: Test summary
+               if: always()
+               uses: test-summary/action@v2
+               with:
+                 paths: |
+                   test-results/unit-junit.xml
+                   test-results/e2e-junit.xml

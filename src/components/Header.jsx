@@ -21,6 +21,9 @@ export default function Header({ live, onAbout, current = 'home' }) {
           <a className="nav__link" href="#/journal" aria-current={current === 'journal' ? 'page' : undefined}>
             Journal
           </a>
+          <a className="nav__link" href="#/how-it-works" aria-current={current === 'how' ? 'page' : undefined}>
+            How it works
+          </a>
         </nav>
         <a className="logo" href="#/" aria-label={`${BRAND}, home`}>
           <Dial />

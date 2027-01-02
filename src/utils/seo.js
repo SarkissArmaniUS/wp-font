@@ -76,3 +76,16 @@ export function buildWatchesMeta() {
     jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Collection', description, url: canonical },
   }
 }
+
+export function buildHowItWorksMeta() {
+  const description = 'How the demo works: content in WordPress, the REST API, a React front end with Three.js, and CI checks.'
+  const canonical = `${SITE_URL}/#/how-it-works`
+  return {
+    title: `How it works | ${SITE_NAME}`,
+    description,
+    canonical,
+    image: DEFAULT_IMAGE,
+    type: 'website',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'How it works', description, url: canonical },
+  }
+}

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpfront/watch-3d",
+	"version": "0.1.0",
+	"title": "3D Watch",
+	"category": "media",
+	"icon": "clock",
+	"description": "Shows a Watch from WordPress as a 3D model that visitors can turn around.",
+	"keywords": [ "3d", "watch", "three" ],
+	"textdomain": "wp-post-reactions",
+	"attributes": {
+		"watchId": {
+			"type": "number",
+			"default": 0
+		},
+		"height": {
+			"type": "number",
+			"default": 520
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SITE_URL, buildMeta, buildWatchesMeta, truncate } from './seo'
+import { SITE_URL, buildHowItWorksMeta, buildMeta, buildWatchesMeta, truncate } from './seo'
 import { makePost } from '../test/fixtures'
 
 describe('truncate', () => {
@@ -55,5 +55,14 @@ describe('buildWatchesMeta', () => {
     expect(meta.title).toBe('Collection | Kairos')
     expect(meta.canonical).toBe(`${SITE_URL}/#/watches`)
     expect(meta.jsonLd['@type']).toBe('CollectionPage')
+  })
+})
+
+describe('buildHowItWorksMeta', () => {
+  it('describes the architecture page', () => {
+    const meta = buildHowItWorksMeta()
+    expect(meta.title).toBe('How it works | Kairos')
+    expect(meta.canonical).toBe(`${SITE_URL}/#/how-it-works`)
+    expect(meta.jsonLd['@type']).toBe('WebPage')
   })
 })

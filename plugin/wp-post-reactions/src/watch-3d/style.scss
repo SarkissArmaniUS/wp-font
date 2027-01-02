@@ -1,0 +1,70 @@
+.wppr-watch3d {
+	position: relative;
+	margin: 0 0 2rem;
+
+	&__stage {
+		position: relative;
+		height: var(--wppr-height, 520px);
+		overflow: hidden;
+		border-radius: 6px;
+		background: #f5f3ef;
+		cursor: grab;
+
+		canvas {
+			display: block;
+			width: 100%;
+			height: 100%;
+			touch-action: pan-y;
+		}
+	}
+
+	&__note {
+		margin: 0.6rem 0 0;
+		font-size: 0.85rem;
+		color: #6a6862;
+	}
+
+	&__btn {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	&__caption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1rem;
+		margin-top: 1rem;
+	}
+
+	&__name {
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
+	&__price {
+		color: #a8842c;
+	}
+
+	&__text {
+		flex-basis: 100%;
+		color: #6a6862;
+	}
+
+	&__credit {
+		flex-basis: 100%;
+		font-size: 0.75rem;
+		color: #6a6862;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wppr-watch3d__stage {
+		cursor: default;
+	}
+}

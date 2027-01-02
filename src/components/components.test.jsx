@@ -47,6 +47,9 @@ describe('Header navigation', () => {
 
     rerender(<Header live current="journal" />)
     expect(screen.getByRole('link', { name: 'Journal' })).toHaveAttribute('aria-current', 'page')
+
+    rerender(<Header live current="how" />)
+    expect(screen.getByRole('link', { name: 'How it works' })).toHaveAttribute('aria-current', 'page')
   })
 })
 
