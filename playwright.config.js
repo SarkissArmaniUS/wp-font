@@ -4,6 +4,8 @@ const PORT = 5174
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // A subfolder, so Playwright does not delete the unit test report that shares test-results/.
+  outputDir: 'test-results/e2e',
   fullyParallel: true,
   // Software WebGL is heavy, so fewer parallel browsers and a longer wait keep slow machines stable.
   workers: process.env.CI ? 2 : 3,
@@ -14,8 +16,8 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   // On CI: annotations, an HTML report with traces and screenshots, and JUnit XML for the test summary.
   reporter: process.env.CI
-    ? [['github'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/e2e-junit.xml' }]]
-    : 'list',
+      ? [['github'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/e2e-junit.xml' }]]
+      : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
