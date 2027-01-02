@@ -16,5 +16,8 @@
 		"@wordpress/element": "^10.4.1",
 		"@wordpress/i18n": "^7.4.1",
 		"@wordpress/scripts": "^38.0.1"
+	},
+	"dependencies": {
+		"three": "^0.188.0"
 	}
 }

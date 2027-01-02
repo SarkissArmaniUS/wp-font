@@ -105,6 +105,9 @@ export default function ShowcasePage() {
           The journal and the collection come from WordPress. When WordPress is off, the site shows a saved snapshot
           of the same content.
         </p>
+        <a className="link" href="#/how-it-works">
+          See how it works
+        </a>
       </section>
 
       <p className="disclaimer">
